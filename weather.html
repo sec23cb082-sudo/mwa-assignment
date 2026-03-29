@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 95%;
+            background: #00796b;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #004d40;
+        }
+
+        .weather {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Weather Info</h2>
+
+    <!-- City Input -->
+    <input type="text" id="city" placeholder="Enter city name">
+
+    <!-- Button -->
+    <button onclick="getWeather()">Get Weather</button>
+
+    <!-- Weather Display -->
+    <div class="weather" id="weatherResult"></div>
+</div>
+
+<script>
+    async function getWeather() {
+        const city = document.getElementById("city").value;
+
+        if (city === "") {
+            document.getElementById("weatherResult").innerHTML = "Enter a city name!";
+            return;
+        }
+
+        const apiKey = "b5551c92a5da5db8938edb128ef2ec8a";
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.cod === "404") {
+                document.getElementById("weatherResult").innerHTML = "City not found!";
+                return;
+            }
+
+            const temp = data.main.temp;
+            const weather = data.weather[0].description;
+            const humidity = data.main.humidity;
+
+            document.getElementById("weatherResult").innerHTML =
+                `<p><b>Temperature:</b> ${temp}°C</p>
+                 <p><b>Weather:</b> ${weather}</p>
+                 <p><b>Humidity:</b> ${humidity}%</p>`;
+        } catch (error) {
+            document.getElementById("weatherResult").innerHTML = "Error fetching data!";
+        }
+    }
+</script>
+
+</body>
+</html>
